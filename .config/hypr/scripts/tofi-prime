@@ -1,0 +1,3 @@
+#!/bin/sh
+cmd=$(tofi-drun --prompt-text "prime-run: ") || exit 0
+[ -n "$cmd" ] && exec setsid -f prime-run sh -c "$cmd"
