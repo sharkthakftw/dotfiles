@@ -1,11 +1,13 @@
 local M = {}
 
--- docked = any non-internal display connector reports "connected"
 function M.docked()
-    local p = io.popen([[for f in /sys/class/drm/card*-*/status; do case "$f" in *eDP*) ;; *) grep -q '^connected' "$f" && echo 1;; esac; done]])
-    local out = p:read("*a")
-    p:close()
-    return out ~= ""
+  for _, m in ipairs(hl.get_monitors()) do
+    local desc = (m.description or m.model or ""):lower()
+    if desc:find("odyssey", 1, true) then
+      return true
+    end
+  end
+  return false
 end
 
 local lidClosed = false
@@ -15,7 +17,7 @@ local function laptopScreenOff()
 end
 
 local function laptopScreenOn()
-    local ext = hl.get_monitor("HDMI-A-1") ~= nil
+    local ext = M.docked()
     hl.monitor({
         output   = "eDP-1",
         disabled = false,
@@ -28,7 +30,7 @@ end
 -- lid closed: turn the laptop screen off only if an external monitor is connected
 hl.bind("switch:on:Lid Switch", function()
     lidClosed = true
-    if #(hl.get_monitors()) <= 1 then return end
+    if not M.docked() then return end
     laptopScreenOff()
 end, { locked = true })
 
@@ -40,7 +42,7 @@ end, { locked = true })
 
 -- monitor plugged in while the lid is already closed
 hl.on("monitor.added", function()
-    if lidClosed and #(hl.get_monitors()) > 1 then
+    if lidClosed and M.docked() then
         laptopScreenOff()
     end
 end)

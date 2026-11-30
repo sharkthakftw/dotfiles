@@ -149,6 +149,7 @@ hl.window_rule({
     match = { class = "kitty" },
     workspace = docked and "5" or "special:terminal silent",
     focus_on_activate = true,
+    group = "set invade",
 })
 
 -- special workspace: browser

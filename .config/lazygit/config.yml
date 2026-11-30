@@ -7,6 +7,7 @@ gui:
   showListFooter: false
   showFileTree: false
   showRandomTip: false
+  skipDiscardChangeWarning: true
 git:
   overrideGpg: true
   diffRenderers:

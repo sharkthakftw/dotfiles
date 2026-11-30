@@ -8,6 +8,9 @@ kb_battery=$(bluetoothctl info "$KB_MAC" | grep 'Battery Percentage' | grep -oP 
 
 mouse_battery=$(upower -d | grep -A12 'Logitech G304' | awk '/percentage:/ {print $2}')
 
+SPEAKER_MAC=$(bluetoothctl devices | grep "Philips BT40BK" | grep -oE '([0-9A-F]{2}:){5}[0-9A-F]{2}')
+speaker_battery=$(bluetoothctl info "$SPEAKER_MAC" | grep 'Battery Percentage' | grep -oP '\(\K[0-9]+(?=\))')
+
 TROLLER_MAC=$(bluetoothctl devices | grep "Battle Dragon" | grep -oE '([0-9A-F]{2}:){5}[0-9A-F]{2}')
 troller_battery=$(bluetoothctl info "$TROLLER_MAC" | grep 'Battery Percentage' | grep -oP '\(\K[0-9]+(?=\))')
 
@@ -44,6 +47,7 @@ fi
 
 msg="phone:      $phone_battery
 buds:       $buds_battery
+speaker:    $speaker_battery%
 keyboard:   $kb_battery
 mouse:      $mouse_battery
 controller: $troller_battery"

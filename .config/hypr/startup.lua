@@ -12,15 +12,7 @@ hl.on("hyprland.start", function()
     hl.exec_cmd([[sh -c 'sleep 3
         hyprctl reload &
 
-        ext=0
-        for f in /sys/class/drm/card*-*/status; do
-            case "$f" in
-                *eDP*) ;;
-                *) grep -q "^connected" "$f" && ext=1 ;;
-            esac
-        done
-
-        if [ "$ext" = 1 ]; then
+        if hyprctl monitors -j | jq -e "any(.[]; (.description // .model // \"\") | test(\"odyssey\"; \"i\"))" >/dev/null; then
             prime-run zen-browser &
             prime-run steam &
         else
