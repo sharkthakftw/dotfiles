@@ -2,7 +2,7 @@
 dir=~/.config/wayle
 
 apply() {
-  if hyprctl monitors -j | jq -e '.[] | select(.name=="HDMI-A-1")' >/dev/null; then
+  if hyprctl monitors -j | jq -e 'any(.[]; (.description // .model // "") | test("odyssey"; "i"))' >/dev/null; then
     src=docked
   else
     src=standalone

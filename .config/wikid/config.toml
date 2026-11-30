@@ -3,6 +3,7 @@ liked_readonly = true
 auto_restore_session = false
 confirm_quit = false
 hint_mode = "numbered"
+show_recent = 7
 
 [reader]
 scroll_lines = 3
@@ -16,6 +17,9 @@ show_images = true
 image_protocol = "kitty"
 halfblock_filter = "catmullrom"
 max_image_height = 25
+
+[audio]
+seek_secs = 10
 
 [ui]
 rounded_borders = false
