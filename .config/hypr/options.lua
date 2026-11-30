@@ -1,6 +1,16 @@
-local docked = #(hl.get_monitors()) > 1
+local function odyssey_connected()
+    for _, m in ipairs(hl.get_monitors()) do
+        local desc = (m.description or ""):lower()
+        if desc:find("odyssey", 1, true) then
+            return true
+        end
+    end
+    return false
+end
+local docked = odyssey_connected()
 local odyssey = "desc:Samsung Electric Company Odyssey G50F HNAL800882"
 local laptop = "desc:Chimei Innolux Corporation 0x162E"
+local hall_proj = "desc:MS Telematica TV"
 hl.monitor({
     output = odyssey,
     mode = "2560x1440@144",
@@ -14,6 +24,10 @@ hl.monitor({
     position = docked and "1920x90" or "0x0",
     scale = docked and 1.2 or 1,
     vrr = 0,
+})
+hl.monitor({
+    output = hall_proj,
+    mirror = laptop,
 })
 
 hl.config({

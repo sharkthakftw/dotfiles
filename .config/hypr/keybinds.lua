@@ -13,7 +13,7 @@ local function bind_reset(key, action)
 end
 
 local function docked()
-    return hl.get_monitor("HDMI-A-1") ~= nil
+    return require("docked").docked()
 end
 
 hl.bind("SUPER + escape", hl.dsp.exec_cmd("wayle panel toggle"))

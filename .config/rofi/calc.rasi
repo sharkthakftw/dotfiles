@@ -1,75 +1,76 @@
-
 * {
-    bg:          #1A1B1F;
-    bg-alt:      #202124;
-    surface:     #2A2B2F;
-    border-col:  #3B3C3F;
-    muted:       #7F8083;
-    fg:          #DADBDD;
-    accent:      #C75465;
-    green:       #65AD5F;
-    red:         #D04A3B;
+    bg:    #1A1B1FCC;
+    fg:    #DADBDD;
+    muted: #7F8083;
+    sel:   #C75465;
 
-    background-color: @bg;
+    background-color: transparent;
     text-color: @fg;
-    font: "JetBrainsMono Nerd Font 11";
+    font: "JetBrainsMono Nerd Font 24";
+    border: 0;
+    margin: 0;
+    padding: 0;
+    spacing: 0;
 }
 
 window {
-    width: 420px;
-    location: center;
-    anchor: center;
+    fullscreen: true;
+    width: 100%;
+    height: 100%;
     background-color: @bg;
-    border: 1px;
-    border-color: @border-col;
-    border-radius: 8px;
-    padding: 12px;
 }
 
 mainbox {
-    background-color: @bg;
     children: [ inputbar, listview ];
-    spacing: 8px;
+    padding: 33% 0 0 33%;
+    spacing: 20px;
 }
 
 inputbar {
-    background-color: @bg-alt;
-    border: 1px;
-    border-color: @border-col;
-    border-radius: 6px;
-    padding: 12px;
-    spacing: 8px;
-    children: [ entry ];
+    children: [ prompt, entry ];
+    spacing: 10px;
 }
 
+prompt { text-color: @fg; }
+
 entry {
-    background-color: transparent;
-    text-color: @fg;
-    placeholder: "calculate...";
+    placeholder: "";
     placeholder-color: @muted;
-    cursor: text;
+    cursor-color: @fg;
 }
 
 listview {
-    background-color: @bg;
     lines: 4;
-    spacing: 3px;
+    columns: 1;
+    spacing: 20px;
     scrollbar: false;
+    fixed-height: false;
 }
 
 element {
+    padding: 0;
     background-color: transparent;
-    padding: 8px;
-    border-radius: 5px;
 }
 
-element selected {
-    background-color: @surface;
-    text-color: @accent;
+element normal.normal,
+element alternate.normal,
+element normal.active,
+element alternate.active,
+element normal.urgent,
+element alternate.urgent {
+    background-color: transparent;
+    text-color: @fg;
+}
+
+element selected.normal,
+element selected.active,
+element selected.urgent {
+    background-color: transparent;
+    text-color: @sel;
 }
 
 element-text {
     background-color: transparent;
     text-color: inherit;
+    highlight: none;
 }
-
