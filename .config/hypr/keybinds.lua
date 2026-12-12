@@ -24,6 +24,7 @@ hl.bind("SUPER + SHIFT + Space", script("tofi-prime"))
 hl.bind("SUPER + T", hl.dsp.exec_cmd(programs.terminal))
 hl.bind("SUPER + E", hl.dsp.exec_cmd(programs.filemanager))
 hl.bind("SUPER + N", hl.dsp.exec_cmd(programs.code))
+hl.bind("SUPER + Y", hl.dsp.exec_cmd(programs.yazi))
 hl.bind("SUPER + K", hl.dsp.exec_cmd(programs.wikid))
 hl.bind("SUPER + C", hl.dsp.exec_cmd("rofi -show calc -modi calc -no-show-match -no-sort -no-persist-history -theme ~/.config/rofi/calc.rasi"))
 
