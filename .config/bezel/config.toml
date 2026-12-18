@@ -1,0 +1,16 @@
+"bindings" = [{ "zone" = "right", "fingers" = 1, "gesture" = "swipe_down", "action" = "command", "cmd" = "brightnessctl set 10%-" }, { "zone" = "left", "fingers" = 1, "gesture" = "swipe_up", "action" = "command", "cmd" = "wpctl set-volume @DEFAULT_SINK@ 25%+" }, { "zone" = "right", "fingers" = 1, "gesture" = "swipe_up", "action" = "command", "cmd" = "brightnessctl set 10%+" }, { "zone" = "left", "fingers" = 1, "gesture" = "double_tap", "action" = "command", "cmd" = "wpctl set-mute @DEFAULT_SINK@ toggle" }, { "zone" = "bottom", "fingers" = 1, "gesture" = "swipe_right", "action" = "command", "cmd" = "playerctl --player=spotify next" }, { "zone" = "bottom", "fingers" = 1, "gesture" = "tap", "action" = "command", "cmd" = "playerctl --player=spotify play-pause" }, { "zone" = "bottom", "fingers" = 1, "gesture" = "swipe_left", "action" = "command", "cmd" = "playerctl --player=spotify previous" }, { "zone" = "top", "fingers" = 1, "gesture" = "double_tap", "action" = "command", "cmd" = "hyprshot -s -m region --clipboard-only --freeze" }, { "zone" = "left", "fingers" = 1, "gesture" = "swipe_down", "action" = "command", "cmd" = "wpctl set-volume @DEFAULT_SINK@ 25%-" }]
+
+["zones"]
+"left_width" = 0.08
+"right_width" = 0.08
+"top_height" = 0.08
+"bottom_height" = 0.08
+
+["recognition"]
+"join_ms" = 80
+"swipe_distance" = 0.05
+"tap_distance" = 0.02
+"tap_ms" = 200
+"double_tap_ms" = 300
+"hold_ms" = 500
+"step_distance" = 0.03
