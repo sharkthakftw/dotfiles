@@ -1,0 +1,8 @@
+#!/bin/sh
+t=$(hyprctl hyprsunset temperature)
+
+if [[ "$t" == "6500" ]]; then
+    hyprctl hyprsunset temperature 5000
+else
+    hyprctl hyprsunset temperature 6500
+fi
