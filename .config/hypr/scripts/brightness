@@ -1,10 +1,42 @@
 #!/bin/sh
 focused=$(hyprctl monitors -j | jq -r '.[] | select(.focused) | .name')
 
-if [ "$1" = up ]; then step="+"; pct="5%+"; else step="-"; pct="5%-"; fi
+if [ "$1" = up ]; then
+    step="+"
+    pct="5%+"
+else
+    step="-"
+    pct="5%-"
+fi
 
 if [ "$focused" = "eDP-1" ]; then
-  brightnessctl set "$pct"
+    brightnessctl set "$pct"
+    exit 0
+fi
+
+current_brightness=$(ddcutil --model "Odyssey G50F" --noverify getvcp 10 \
+    | grep -oP 'current value\s*=\s*\K\d+')
+[ -z "$current_brightness" ] && exit 1   # ddcutil failed, do nothing
+
+g=$(hyprctl hyprsunset gamma | grep -oE '[0-9]+' | head -n1)
+g=${g:-100}
+
+if [ "$1" = up ]; then
+    if [ "$g" -lt 100 ]; then
+        # restore gamma before touching real brightness
+        g=$((g + 10))
+        [ "$g" -gt 100 ] && g=100
+        hyprctl hyprsunset gamma "$g"
+    else
+        ddcutil --model "Odyssey G50F" --noverify setvcp 10 + 5
+    fi
 else
-  ddcutil --model "Odyssey G50F" --noverify setvcp 10 "$step" 5
+    if [ "$current_brightness" -gt 0 ]; then
+        ddcutil --model "Odyssey G50F" --noverify setvcp 10 - 5
+    else
+        # at 0: dim further with gamma
+        g=$((g - 10))
+        [ "$g" -lt 10 ] && g=10
+        hyprctl hyprsunset gamma "$g"
+    fi
 fi

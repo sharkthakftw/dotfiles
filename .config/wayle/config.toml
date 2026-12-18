@@ -51,7 +51,7 @@ icon-color = "fg-default"
 icon-bg-color = "bg-base"
 label-color = "fg-default"
 button-bg-color = "bg-base"
-right-click = "sh -c 'pkill hyprsunset || hyprsunset -t 5000'"
+right-click = "/home/sharkthak/.config/hypr/scripts/night-light"
 scroll-up = "brightnessctl set 5%+"
 scroll-down = "brightnessctl set 5%-"
 
