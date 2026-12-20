@@ -2,17 +2,18 @@
 liked_readonly = true
 auto_restore_session = false
 confirm_quit = false
-hint_mode = "numbered"
+hint_mode = "semantic"
 show_recent = 7
 
 [reader]
-scroll_lines = 3
+scroll_lines = 1
 underline_links = false
 show_footnotes = true
 show_external_links = true
 toc_section_numbers = true
 heading_marker = true
-code_line_numbers = false
+highlight_color = "blue"
+code_line_numbers = true
 show_images = true
 image_protocol = "kitty"
 halfblock_filter = "catmullrom"
@@ -24,7 +25,7 @@ seek_secs = 10
 [ui]
 rounded_borders = false
 icons = false
-scroll_indicator = false
+scroll_indicator = true
 stats = false
 dim_inactive_panes = true
 
@@ -39,3 +40,21 @@ cache_lifetime = 168
 [input]
 mouse_support = true
 scroll_speed = 3
+
+[theme]
+preset = "default"
+bg = "1a1b1f"
+mid_bg = "202124"
+light_bg = "2a2b2f"
+dark_grey = "3b3c3f"
+grey = "7f8083"
+fg = "dadbdd"
+beige = "cbb6a0"
+red = "d04a3b"
+pink = "c75465"
+orange = "d37838"
+yellow = "d9a72c"
+lime = "65ad5f"
+teal = "5bcbb2"
+blue = "4993c6"
+violet = "8f63cc"
