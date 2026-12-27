@@ -8,6 +8,7 @@ gui:
   showFileTree: false
   showRandomTip: false
   skipDiscardChangeWarning: true
+  separateStagedAndUnstagedFiles: false
 git:
   overrideGpg: true
   diffRenderers:

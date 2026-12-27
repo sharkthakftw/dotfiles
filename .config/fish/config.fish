@@ -34,6 +34,7 @@ alias yscc 'yay -Scc --noconfirm'
 # aliases for rust
 alias cr 'cargo run -- '
 alias cb 'cargo build -- '
+alias cb 'cargo clippy'
 
 alias gay 'agy -c'
 alias icat 'kitten icat'
